@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King Sultan Workout Program</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background: #1a1a1a; padding: 20px; color: #e0e0e0; }
+    .page { max-width: 210mm; margin: 0 auto; background: #2c2c2c; padding: 40px; box-shadow: 0 0 30px rgba(212,175,55,.3); }
+    .header { border-bottom: 4px solid #D4AF37; padding-bottom: 20px; margin-bottom: 30px; text-align: center; }
+    .main-title { font-size: 36px; font-weight: bold; color: #D4AF37; margin-bottom: 10px; }
+    .subtitle { font-size: 16px; color: #b0b0b0; font-style: italic; }
+    .day-section { background: #252525; padding: 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 0 15px rgba(0,0,0,0.4); }
+    .day-header { display: flex; justify-content: space-between; align-items: center; background: #1a1a1a; padding: 15px; border-bottom: 2px solid #D4AF37; border-radius: 8px 8px 0 0; }
+    .day-title { font-size: 22px; color: #D4AF37; }
+    .day-focus { font-size: 14px; color: #D4AF37; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #3a3a3a; }
+    th { background: #1a1a1a; color: #D4AF37; }
+    .exercise-name a { color: #D4AF37; text-decoration: none; transition: color 0.2s ease, text-shadow 0.2s ease; }
+    .exercise-name a:hover { color: #ffda73; text-shadow: 0 0 10px rgba(255,215,100,0.8); }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #D4AF37; cursor: pointer; }
+    .tips-box { margin-top: 15px; background: #1a1a1a; border-left: 4px solid #D4AF37; padding: 15px; border-radius: 5px; }
+    .tips-box ul { margin-left: 20px; }
+    .tips-box li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="main-title">King Sultan Workout Program</div>
+      <div class="subtitle">Look in the mirror — that's your competition</div>
+    </div>
+
+    <div id="workout-content"></div>
+  </div>
+  <script>
+    const workouts = [
+      { day: 'MONDAY', focus: 'Chest & Biceps', exercises: [
+        { muscle: 'Chest', name: 'Bench Press', link: 'https://youtube.com/shorts/hWbUlkb5Ms4?si=uMw7JkGnV4GzDXPS' },
+        { muscle: 'Chest', name: 'Chest Press', link: 'https://youtube.com/shorts/UH6y0fhbw8w?si=UNtEGFXwlJWROeMn' },
+        { muscle: 'Chest', name: 'Chest Fly', link: 'https://youtube.com/shorts/a9vQ_hwIksU?si=TX4fkPLEC7q_ocHY' },
+        { muscle: 'Biceps', name: 'Cable Curls', link: 'https://youtube.com/shorts/a5dGx8szsLY?si=9F1JXS1kn2A9JB8Y' },
+        { muscle: 'Biceps', name: 'Hammer Curl', link: 'https://youtube.com/shorts/VuEclXR7sZY?si=G7p1W8ccDLBixFDp' }
+      ], tips: ['Focus on full range of motion.', 'Control the movement — don’t rush.', 'Keep rest time between 60–90 seconds.']},
+      { day: 'TUESDAY', focus: 'Back & Triceps', exercises: [
+        { muscle: 'Back', name: 'Pull Down', link: 'https://youtube.com/shorts/I_7abx2CvlY?si=ugomqKipMv4ZA6sG' },
+        { muscle: 'Back', name: 'T-Bar Row', link: 'https://youtube.com/shorts/ZbOUxXRS42s?si=oMj_webXwXhveqqP' },
+        { muscle: 'Back', name: 'Seated Cable Row', link: 'https://youtube.com/shorts/z7C7PxVDAD0?si=3_-hdKdJsJSjMCzd' },
+        { muscle: 'Triceps', name: 'Cable Pushdowns', link: 'https://youtube.com/shorts/u36jNfqh8_U?si=yJurXmFDHy0Eblz8' },
+        { muscle: 'Triceps', name: 'Extension Machine', link: 'https://youtube.com/shorts/n6r2TNcAb7g?si=1z-gY7zcS494lAbU' }
+      ], tips: ['Squeeze your shoulder blades on rows.', 'Keep your core tight and back straight.', 'Use a controlled tempo on pushdowns.']},
+      { day: 'THURSDAY', focus: 'Legs', exercises: [
+        { muscle: 'Legs', name: 'Leg Press', link: 'https://youtube.com/shorts/EotSw18oR9w?si=6a3uDeyIB2jz3yc6' },
+        { muscle: 'Legs', name: 'Hamstring Curls', link: 'https://youtube.com/shorts/_lgE0gPvbik?si=M6oJmd9s-ODkgdPU' },
+        { muscle: 'Legs', name: 'Leg Extension', link: 'https://youtube.com/shorts/iQ92TuvBqRo?si=NLYZkCIqMfb4UNLA' },
+        { muscle: 'Legs', name: 'Calf Raises', link: 'https://youtube.com/shorts/95itLfMBG40?si=8AfWpSS78XnjsNGC' }
+      ], tips: ['Focus on form, not just weight.', 'Engage your core on every rep.', 'Don’t lock your knees on presses.']},
+      { day: 'FRIDAY', focus: 'Shoulders', exercises: [
+        { muscle: 'Shoulders', name: 'Cable Side Raises', link: 'https://youtube.com/shorts/1AmmsXlf8MU?si=CGklQbrL7qeIjRbb' },
+        { muscle: 'Shoulders', name: 'Shoulder Press Machine', link: 'https://youtube.com/shorts/6v4nrRVySj0?si=sdbjP3HJP0Ohgdpo' },
+        { muscle: 'Shoulders', name: 'Reverse Flies Machine', link: 'https://youtube.com/shorts/7tgx6QHB0-A?si=-BqrbMIaZ4yk0L8J' }
+      ], tips: ['Control each rep and avoid swinging.', 'Keep tension constant through full motion.', 'Perform slow negatives for growth.']}
+    ];
+
+    const container = document.getElementById('workout-content');
+
+    workouts.forEach((dayData, i) => {
+      const day = document.createElement('div');
+      day.className = 'day-section';
+      const header = `<div class='day-header'><span class='day-title'>${dayData.day}</span><span class='day-focus'>${dayData.focus}</span></div>`;
+      let rows = '';
+      dayData.exercises.forEach((ex, idx) => {
+        const id = `${dayData.day}-${idx}`;
+        rows += `<tr><td>${ex.muscle}</td><td class='exercise-name'><a href='${ex.link}' target='_blank'>${ex.name} ▶</a></td><td>3 x 12</td><td><input type='checkbox' data-id='${id}'></td></tr>`;
+      });
+      const tips = dayData.tips.map(t => `<li>${t}</li>`).join('');
+      day.innerHTML = `${header}<table><tr><th>Muscle</th><th>Exercise</th><th>Sets x Reps</th><th>✓</th></tr>${rows}</table><div class='tips-box'><strong>💡 Tips:</strong><ul>${tips}</ul></div>`;
+      container.appendChild(day);
+    });
+
+    (function() {
+      const STORAGE_PREFIX = 'kswp-';
+      const CHECK_KEY_PREFIX = STORAGE_PREFIX + 'check-';
+      const WEEK_KEY_NAME = STORAGE_PREFIX + 'weekKey';
+      function pad(n){ return n<10? '0'+n : ''+n; }
+      function currentWeekKey() {
+        const now = new Date();
+        const day = (now.getDay() + 6) % 7;
+        const monday = new Date(now);
+        monday.setDate(now.getDate() - day);
+        monday.setHours(0,0,0,0);
+        return `${monday.getFullYear()}-${pad(monday.getMonth()+1)}-${pad(monday.getDate())}`;
+      }
+      function loadChecks() {
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          const id = cb.dataset.id || Math.random().toString(36).substr(2,9);
+          cb.dataset.id = id;
+          const val = localStorage.getItem(CHECK_KEY_PREFIX + id);
+          cb.checked = val === '1';
+          cb.addEventListener('change', () => localStorage.setItem(CHECK_KEY_PREFIX + id, cb.checked ? '1' : '0'));
+        });
+      }
+      function resetChecks() {
+        document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.checked = false;
+          if(cb.dataset.id) localStorage.setItem(CHECK_KEY_PREFIX + cb.dataset.id, '0');
+        });
+      }
+      function maybeWeeklyReset() {
+        const currentKey = currentWeekKey();
+        const storedKey = localStorage.getItem(WEEK_KEY_NAME);
+        if (storedKey !== currentKey) {
+          resetChecks();
+          localStorage.setItem(WEEK_KEY_NAME, currentKey);
+        }
+      }
+      maybeWeeklyReset();
+      loadChecks();
+      setInterval(maybeWeeklyReset, 5 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
